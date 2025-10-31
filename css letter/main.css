@@ -1,0 +1,89 @@
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #eed9af;
+  color: #111;
+}
+
+/* Animation setup (for Animate.css support) */
+.animate__animated {
+  animation-duration: 1s;
+  animation-fill-mode: both;
+}
+
+.animate__bounceInDown {
+  animation-name: bounceInDown;
+}
+
+.animate__bounceIn {
+  animation-name: bounceIn;
+}
+
+.animate__fadeInUp {
+  animation-name: fadeInUp;
+}
+
+/* Keyframes fallback (if animate.css missing) */
+@keyframes bounceInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-300px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(20px);
+  }
+  80% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Utility classes */
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Button hover global effect */
+button:hover {
+  opacity: 0.92;
+  transform: scale(1.03);
+  transition: 0.15s ease;
+}

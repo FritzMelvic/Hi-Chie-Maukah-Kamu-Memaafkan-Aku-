@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Truth Propose</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ffb3ba, #ffdfba);
+      color: #d63384;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    p {
+      font-size: 1.5em;
+      margin-bottom: 40px;
+      max-width: 600px;
+    }
+    .buttons {
+      display: flex;
+      gap: 20px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    #yes {
+      background-color: #ff69b4;
+      color: white;
+    }
+    #yes:hover {
+      background-color: #ff1493;
+      transform: scale(1.1);
+    }
+    #no {
+      background-color: #ffb3ba;
+      color: #d63384;
+      position: absolute;
+    }
+    .heart {
+      position: absolute;
+      font-size: 2em;
+      color: #ff69b4;
+      pointer-events: none;
+      animation: fadeOut 2s linear forwards;
+    }
+    @keyframes fadeOut {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.5) translateY(-50px); }
+    }
+  </style>
+</head>
+<body>
+  <!-- 🎵 Tambahan audio autoplay -->
+  <audio id="bgMusic" src="chase-sound.mp3" autoplay loop preload="auto"></audio>
+
+  <h1>Will You Forgive Me and Give Me Another Chance?</h1>
+  <p>Chie tuh tipe cewek yang susah ditebak, tapi justru itu yang bikin kamu berbeda. She's got that quiet charm — the kind that doesn't ask for attention, but somehow gets it anyway. Kamu bisa bilang "idih" atau "hih" aja, tapi rasanya udah cukup buat bikin hari gue lebih hidup. Kadang keliatan cuek, tapi dari cara dia ngetik dan milih kata, gue tau dia sebenernya care, cuma gak suka nunjukin secara langsung. That's what makes her special; subtle, warm, and real. She's not trying to be perfect, but to me she already feels like the right kind of imperfect. There's just something about her; calm, sincere, and a little magic in the way she makes me feel safe just by being there. And would you give me a chance to start over like before and say yes?</p>
+  
+  <div class="buttons">
+    <button id="yes" onclick="window.location.href='flower.html'">Yes I do 💕</button>
+    <button id="no">No, leave me alone</button>
+  </div>
+
+  <script>
+    // Musik autoplay (dengan fallback kalau diblokir)
+    window.addEventListener("load", async () => {
+      const bgMusic = document.getElementById("bgMusic");
+      try {
+        bgMusic.volume = 0.6;
+        await bgMusic.play();
+        console.log("🎶 Music started automatically");
+      } catch (e) {
+        console.warn("Autoplay blocked, waiting for click...");
+        document.body.addEventListener(
+          "click",
+          async () => {
+            await bgMusic.play().catch(() => {});
+          },
+          { once: true }
+        );
+      }
+    });
+
+    // Hearts trail animation
+    document.addEventListener('mousemove', function(e) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '❤️';
+      heart.style.left = e.pageX + 'px';
+      heart.style.top = e.pageY + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 2000);
+    });
+
+    // Random teleport for "No" button
+    const noButton = document.getElementById('no');
+    noButton.addEventListener('mouseenter', function() {
+      const maxX = window.innerWidth - noButton.offsetWidth;
+      const maxY = window.innerHeight - noButton.offsetHeight;
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+      noButton.style.left = randomX + 'px';
+      noButton.style.top = randomY + 'px';
+    });
+  </script>
+</body>
+</html>

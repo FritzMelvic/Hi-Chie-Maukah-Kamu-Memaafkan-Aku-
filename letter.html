@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Confess Letter</title>
+
+  <!-- css -->
+  <link rel="stylesheet" href="css letter/font.css">
+  <link rel="stylesheet" href="css letter/main.css">
+  <link rel="stylesheet" href="css letter/style.css">
+</head>
+
+<body>
+  <!-- background -->
+  <div id="bg"></div>
+
+  <!-- musik -->
+  <audio id="typeSound" src="type-sound.mp3" preload="auto"></audio>
+  <audio id="bgMusic" src="background-music.mp3" preload="auto" loop></audio>
+
+  <!-- konten surat -->
+  <div class="content2" id="overlay" style="display:block;">
+    <div class="paper animate__animated animate__bounceIn" id="paper">
+      <div class="paper-content">
+        <textarea class="pesan" id="pesan" disabled></textarea>
+      </div>
+    </div>
+    <div class="wa animate__animated animate__fadeInUp" id="actionArea" style="display:none;"></div>
+  </div>
+
+  <!-- panggil file js -->
+  <script src="main letter.js"></script>
+</body>
+</html>

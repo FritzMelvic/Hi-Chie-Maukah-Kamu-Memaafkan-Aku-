@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Handlee&family=Ubuntu:wght@400;700&display=swap');
+
+/* Basic font settings */
+body, html {
+  font-family: 'Ubuntu', sans-serif;
+  font-weight: 400;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Ubuntu', sans-serif;
+  font-weight: 700;
+}
+
+textarea, .handwrite {
+  font-family: 'Handlee', cursive;
+}
+
+/* Utility font classes */
+.bold { font-weight: 700; }
+.light { font-weight: 300; }
+.italic { font-style: italic; }
+.handwrite { font-family: 'Handlee', cursive; }
